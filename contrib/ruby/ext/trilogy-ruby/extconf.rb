@@ -10,7 +10,9 @@ File.binwrite("trilogy.c",
   }.join)
 
 $objs = %w[trilogy.o cast.o cext.o]
-append_cflags(["-I #{__dir__}/inc", "-std=gnu99", "-fvisibility=hidden", "-DTRILOGY_XALLOCATOR", "-g"])
+# Ruby 3.4 headers can emit warnings under newer Clang, which makes mkmf's
+# default -Werror flag probes reject otherwise valid compiler flags.
+append_cflags(["-I#{__dir__}/inc", "-std=gnu99", "-fvisibility=hidden", "-DTRILOGY_XALLOCATOR", "-g"], werror: false)
 
 dir_config("openssl").any? || pkg_config("openssl")
 
